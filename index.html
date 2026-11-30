@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية ذكرياتنا ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="rose">
+
+  <!-- مشغل الأغنية الرومانسية -->
+  <audio id="bg-music" loop preload="metadata"></audio>
+
+  <div id="hearts-container"></div>
+
+  <!-- لوحة التجهيز -->
+  <section id="builder-section" class="container">
+    <header class="builder-header">
+      <h1>اصنع هدية رقمية من ذكرياتكم ✨</h1>
+      <p>صمّم صفحة راقية ومبهجة في دقايق مع باسورد أرقام وكارت QR وسط الورد</p>
+    </header>
+
+    <form id="gift-form" class="card">
+      <!-- اختيار الثيم -->
+      <div class="form-group">
+        <label>1. اختار ألوان الهدية 🎨</label>
+        <div class="theme-selector">
+          <label class="theme-option">
+            <input type="radio" name="theme" value="rose" checked />
+            <span class="theme-badge rose-preview">🌸 وردي رومانسي</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme" value="midnight" />
+            <span class="theme-badge midnight-preview">✨ ليل ونجوم</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme" value="lavender" />
+            <span class="theme-badge lavender-preview">💜 بنفسجي حالم</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- الاسم والتاريخ -->
+      <div class="grid-2">
+        <div class="form-group">
+          <label>2. اسم صاحب/ة الهدية ❤️</label>
+          <input type="text" id="partner-name" placeholder="مثلاً: نور / سارة" required />
+        </div>
+
+        <div class="form-group">
+          <label>3. تاريخ بداية قصتكم 📅</label>
+          <div class="date-select-group">
+            <select id="start-day" required></select>
+            <select id="start-month" required></select>
+            <select id="start-year" required></select>
+          </div>
+          <small id="date-preview-text" class="date-hint"></small>
+        </div>
+      </div>
+
+      <!-- باسورد أرقام فقط -->
+      <div class="secret-lock-box">
+        <h3>🔐 4. باسورد سري (أرقام فقط)</h3>
+        <p>اكتب رقم سري سهل يفتح الهدية (مثال: 1402 أو 2025)</p>
+        <div class="grid-2">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>الباسورد الرقمي</label>
+            <input
+              type="text"
+              id="gift-password-num"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="أرقام فقط مثل: 1402"
+              required
+            />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>تلميح للباسورد (اختياري)</label>
+            <input type="text" id="password-hint" placeholder="مثلاً: يوم أو شهر مميز" />
+          </div>
+        </div>
+      </div>
+
+      <!-- رسالة البداية -->
+      <div class="form-group">
+        <label>5. رسالة البداية 💌</label>
+        <textarea id="main-message" rows="3" placeholder="اكتب رسالة حلوة من قلبك..." required></textarea>
+      </div>
+
+      <!-- كروت الخربشة -->
+      <div class="form-group">
+        <label>6. كروت خربشة (حاجات بحبها فيك) 🪙</label>
+        <div id="reasons-inputs">
+          <input type="text" class="reason-input" placeholder="مثلاً: ضحكتك اللي بتخطف قلبي" />
+          <input type="text" class="reason-input" placeholder="مثلاً: وقفتك جنبي في أصعب الأوقات" />
+        </div>
+        <button type="button" id="add-reason-btn" class="btn-secondary">+ إضافة كارت خربشة</button>
+      </div>
+
+      <!-- محطات الذكريات الكرياتيف -->
+      <div class="form-group">
+        <label>7. محطات وذكرياتكم 🕰️</label>
+        <div id="memories-inputs" class="creative-memories-builder">
+          <div class="creative-memory-card">
+            <div class="mem-card-header">
+              <span class="mem-step-badge">ذكرى #1</span>
+              <select class="mem-icon">
+                <option value="✨">✨ لحظة متتنسيش</option>
+                <option value="💬">💬 أول رسالة</option>
+                <option value="👀">👀 أول نظرة</option>
+                <option value="☕">☕ أول خروجة</option>
+                <option value="❤️">❤️ اعتراف بالحب</option>
+                <option value="🎁">🎁 أحلى هدية</option>
+                <option value="✈️">✈️ سفرية / مغامرة</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <input type="text" class="mem-title" placeholder="عنوان الذكرى" required />
+              <input type="text" class="mem-date" placeholder="التاريخ أو الوقت" />
+            </div>
+            <textarea class="mem-desc" rows="2" placeholder="تفاصيل الذكرى دي..."></textarea>
+          </div>
+        </div>
+        <button type="button" id="add-memory-btn" class="btn-secondary">+ إضافة محطة ذكرى</button>
+      </div>
+
+      <!-- صوركم كبولارويد -->
+      <div class="form-group">
+        <label>8. ألبوم صوركم (كروت بولارويد) 📸</label>
+        <div class="creative-upload-zone" id="upload-zone">
+          <input type="file" id="photos-input" accept="image/*" multiple hidden />
+          <div class="upload-icon">📷✨</div>
+          <h4>اضغط هنا لاختيار صوركم الحلوة</h4>
+          <p>تظهر ككروت بولارويد أنيقة في الألبوم</p>
+        </div>
+        <div id="builder-polaroid-preview" class="polaroid-preview-grid"></div>
+      </div>
+
+      <!-- اختيار الأغنية الرومانسية -->
+      <div class="form-group">
+        <label>9. الأغنية الرومانسية (رامي صبري / تامر عاشور) 🎶</label>
+        <select id="song-select">
+          <option value="rami">رامي صبري — أغنية رومانسية (ملف محلي song.mp3)</option>
+          <option value="tamer">تامر عاشور — أغنية رومانسية (ملف محلي song.mp3)</option>
+          <option value="custom-url">إدخال رابط صوتي مباشر (.mp3)</option>
+        </select>
+        <input
+          type="text"
+          id="custom-song-url"
+          class="hidden"
+          style="margin-top: 8px;"
+          placeholder="حط هنا رابط مباشر لملف صوتي ينتهي بـ .mp3"
+        />
+        <small class="date-hint">ضع ملف الأغنية باسم song.mp3 داخل نفس مجلد المشروع لتشغيله مباشرة</small>
+      </div>
+
+      <button type="submit" class="btn-primary">تغليف الهدية واستخراج الرابط وكارت الورد 🎁🌹</button>
+    </form>
+  </section>
+
+  <!-- شاشة القفل بالباسورد -->
+  <section id="envelope-screen" class="hidden">
+    <div class="envelope-box">
+      <div class="gift-ribbon">🎀 هدية محمية برقم سري 🎀</div>
+      <div class="heart-pulse">🔒❤️</div>
+      <h2 id="envelope-title">هدية خاصة ليك</h2>
+      <p>اكتب الباسورد الرقمي عشان تفتح ذكرياتنا</p>
+
+      <div class="unlock-form">
+        <input
+          type="text"
+          id="unlock-password-input"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          placeholder="اكتب الباسورد الرقمي هنا..."
+        />
+        <small id="display-hint" class="hint-text"></small>
+        <p id="password-error" class="error-text hidden">❌ الباسورد غلط! حاول تاني</p>
+        <button id="open-gift-btn" class="btn-primary">فك القفل وافتح الهدية 🎁</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة الهدية النهائية -->
+  <main id="gift-view" class="hidden">
+    <div class="floating-controls">
+      <button id="share-modal-btn" class="floating-btn share-highlight">🌹 كارت الورد والرابط</button>
+      <button id="music-toggle-btn" class="floating-btn">🔊 الموسيقى</button>
+      <button id="edit-back-btn" class="floating-btn">✏️ تعديل</button>
+    </div>
+
+    <section class="hero-gift">
+      <span class="badge">✨ هدية معمولة مخصوص عشانك ✨</span>
+      <h1 id="display-name">إلى أغلى إنسان</h1>
+      <p id="display-message" class="love-letter"></p>
+
+      <div class="live-counter-wrapper">
+        <p class="counter-label">مع بعض بقى لنا من <span id="start-date-badge"></span> بالثانية ❤️</p>
+        <div class="live-counter-grid">
+          <div class="time-box"><strong id="c-days">0</strong><span>يوم</span></div>
+          <div class="time-box"><strong id="c-hours">0</strong><span>ساعة</span></div>
+          <div class="time-box"><strong id="c-minutes">0</strong><span>دقيقة</span></div>
+          <div class="time-box"><strong id="c-seconds">0</strong><span>ثانية</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- كروت الخربشة -->
+    <section class="container" id="reasons-section">
+      <h2 class="section-title">حاجات بحبها فيك 💝 <small>(اخربش الكارت لإظهار الكلام)</small></h2>
+      <div id="reasons-display" class="reasons-grid"></div>
+    </section>
+
+    <!-- خط الذكريات الكرياتيف -->
+    <section class="container">
+      <h2 class="section-title">حكايتنا خطوة بخطوة ✨</h2>
+      <div id="timeline-display" class="creative-timeline"></div>
+    </section>
+
+    <!-- ألبوم البولارويد -->
+    <section class="container" id="gallery-section">
+      <h2 class="section-title">لقطات متتنسيش 📸</h2>
+      <div id="gallery-display" class="polaroid-gallery"></div>
+    </section>
+
+    <!-- كارت QR وسط الورد + الرابط -->
+    <section class="container" id="share-box-section">
+      <div class="share-card">
+        <h3>🎁 رابط الهدية وكارت الورد</h3>
+        <p>انسخ الرابط وابعته على واتساب، أو استخدم كارت الـ QR وسط الورد</p>
+
+        <div class="link-copy-group">
+          <input type="text" id="share-link-input" readonly />
+          <button type="button" id="copy-link-btn" class="btn-primary">نسخ الرابط 📋</button>
+        </div>
+
+        <div class="rose-qr-card" id="rose-qr-card">
+          <div class="rose-corner top-right">🌹🌸</div>
+          <div class="rose-corner top-left">🌸🌹</div>
+          <div class="rose-ring">
+            <img id="qr-image" alt="QR Code للهدية" />
+          </div>
+          <h4 class="qr-call-to-action">امسح الكود وشوف هديتك 🌸❤️</h4>
+          <p class="qr-sub-note">هدية سرية معمولة مخصوص عشانك ✨</p>
+          <div class="rose-corner bottom-right">🌺🌷</div>
+          <div class="rose-corner bottom-left">🌷🌺</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="gift-footer">
+      <p>كل يوم معاكي هو أحلى بداية جديدة ❤️</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
